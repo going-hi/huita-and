@@ -10,6 +10,8 @@ $rows = db()->query(
 
 $pageTitle = 'Новости';
 $pageDescription = 'Материалы о здоровье, трендах и практических советах.';
+$pageKeywords = 'новости фитнеса, здоровье, восстановление, тренировки, fitpulse';
+$ogImage = asset_url('assets/images/nutrition.jpg');
 $navActive = 'news';
 
 require __DIR__ . '/includes/header.php';

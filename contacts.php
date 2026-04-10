@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify($_POST['_csrf'] ?? null
 
 $pageTitle = 'Контакты';
 $pageDescription = 'Свяжитесь с редакцией FitPulse.';
+$pageKeywords = 'контакты fitpulse, связь с редакцией';
 $navActive = 'contacts';
 
 require __DIR__ . '/includes/header.php';

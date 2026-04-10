@@ -10,6 +10,8 @@ $rows = db()->query(
 
 $pageTitle = 'Программы тренировок';
 $pageDescription = 'Циклы на несколько недель с понятной структурой нагрузки.';
+$pageKeywords = 'программы тренировок, фитнес программа, силовые тренировки, выносливость';
+$ogImage = asset_url('assets/images/program-mixed.jpg');
 $navActive = 'programs';
 
 require __DIR__ . '/includes/header.php';

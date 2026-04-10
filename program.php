@@ -12,6 +12,8 @@ $row = $stmt->fetch();
 if (!$row) {
     http_response_code(404);
     $pageTitle = 'Не найдено';
+    $pageDescription = 'Запрошенная программа не найдена.';
+    $pageRobots = 'noindex,follow';
     $navActive = 'programs';
     require __DIR__ . '/includes/header.php';
     echo '<div class="container py-5 text-center"><h1 class="h3">Программа не найдена</h1><p class="text-muted-fp"><a class="link-fp" href="' . e(asset_url('programs.php')) . '">К списку программ</a></p></div>';
@@ -21,6 +23,9 @@ if (!$row) {
 
 $pageTitle = $row['title'];
 $pageDescription = $row['summary'];
+$pageKeywords = 'программа тренировок, фитнес план, силовая программа';
+$ogType = 'article';
+$ogImage = $row['image_path'] ? asset_url((string) $row['image_path']) : asset_url('assets/images/program-start.jpg');
 $navActive = 'programs';
 $img = $row['image_path'] ? asset_url($row['image_path']) : asset_url('assets/images/program-start.jpg');
 

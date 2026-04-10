@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Служебные страницы не индексируем
+Disallow: /admin/
+Disallow: /login.php
+Disallow: /register.php
+Disallow: /profile.php
+Disallow: /seed_web.php
+
+Sitemap: http://andren0q.beget.tech/sitemap.xml

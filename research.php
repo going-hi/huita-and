@@ -6,6 +6,8 @@ require_once __DIR__ . '/bootstrap.php';
 
 $pageTitle = 'Исследования в мире спорта';
 $pageDescription = 'Как наука объясняет перетренированность, адаптацию и эффект плацебо.';
+$pageKeywords = 'исследования фитнеса, спортивная наука, сон и тренировки, метаанализ';
+$ogImage = asset_url('assets/images/research-lab.jpg');
 $navActive = 'research';
 
 require __DIR__ . '/includes/header.php';

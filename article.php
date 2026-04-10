@@ -12,6 +12,8 @@ $row = $stmt->fetch();
 if (!$row) {
     http_response_code(404);
     $pageTitle = 'Не найдено';
+    $pageDescription = 'Запрошенный материал не найден.';
+    $pageRobots = 'noindex,follow';
     $navActive = 'news';
     require __DIR__ . '/includes/header.php';
     echo '<div class="container py-5 text-center"><h1 class="h3">Материал не найден</h1><p class="text-muted-fp"><a class="link-fp" href="' . e(asset_url('news.php')) . '">К новостям</a></p></div>';
@@ -21,6 +23,9 @@ if (!$row) {
 
 $pageTitle = $row['title'];
 $pageDescription = $row['excerpt'];
+$pageKeywords = 'новости фитнеса, здоровье, фитнес блог';
+$ogType = 'article';
+$ogImage = $row['image_path'] ? asset_url((string) $row['image_path']) : asset_url('assets/images/nutrition.jpg');
 $navActive = 'news';
 $img = $row['image_path'] ? asset_url($row['image_path']) : asset_url('assets/images/nutrition.jpg');
 $dt = $row['created_at'] ? date('d.m.Y', strtotime($row['created_at'])) : '';

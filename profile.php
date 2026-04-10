@@ -57,6 +57,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_verify($_POST['_csrf'] ?? null
 }
 
 $pageTitle = 'Профиль';
+$pageDescription = 'Управление профилем пользователя FitPulse.';
+$pageRobots = 'noindex,follow';
 $navActive = 'profile';
 require __DIR__ . '/includes/header.php';
 ?>

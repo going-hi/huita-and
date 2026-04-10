@@ -36,6 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $pageTitle = 'Вход';
+$pageDescription = 'Вход в личный кабинет FitPulse.';
+$pageRobots = 'noindex,follow';
 $navActive = '';
 require __DIR__ . '/includes/header.php';
 ?>

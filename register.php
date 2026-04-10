@@ -49,6 +49,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $pageTitle = 'Регистрация';
+$pageDescription = 'Создание аккаунта FitPulse.';
+$pageRobots = 'noindex,follow';
 $navActive = '';
 require __DIR__ . '/includes/header.php';
 ?>

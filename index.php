@@ -14,6 +14,8 @@ $news = db()->query(
 
 $pageTitle = 'Главная';
 $pageDescription = 'Здоровье, тренировки и научный подход без лишнего шума.';
+$pageKeywords = 'fitpulse, фитнес, тренировки, программы тренировок, здоровье, спортивная наука';
+$ogImage = asset_url('assets/images/hero-main.jpg');
 $navActive = 'home';
 
 require __DIR__ . '/includes/header.php';
