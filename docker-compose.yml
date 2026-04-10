@@ -1,0 +1,50 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # Порт на хосте (если 8088 занят — поменяйте левое число, например на 9080)
+    ports:
+      - "8088:80"
+    volumes:
+      - .:/var/www/html
+      - fitpulse_uploads:/var/www/html/uploads
+    environment:
+      DB_DRIVER: mysql
+      MYSQL_HOST: db
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: fitpulse
+      MYSQL_USER: fitpulse
+      MYSQL_PASSWORD: fitpulse_secret
+      BASE_URL: ""
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root_secret_change_me
+      MYSQL_DATABASE: fitpulse
+      MYSQL_USER: fitpulse
+      MYSQL_PASSWORD: fitpulse_secret
+    # Порт наружу не пробрасываем — нет конфликта с локальным MySQL.
+    # Сервис web ходит в БД по имени db:3306. Нужен доступ с Mac — раскомментируйте одну строку и выберите свободный порт:
+    # ports:
+    #   - "13306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-proot_secret_change_me"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
+volumes:
+  mysql_data:
+  fitpulse_uploads:
